@@ -19,7 +19,8 @@ const FileUpload = () => {
     try {
       const res = await axios.post('http://localhost:5000/predict', formData);
       console.log(res.data);
-      setClassification(res.data);
+      // Assuming the response contains a key called 'prediction'
+      setClassification(res.data); // Access the specific prediction data
     } catch (err) {
       console.error('Error uploading file:', err);
     }
@@ -44,7 +45,7 @@ const FileUpload = () => {
         {classification && (
           <div className="mt-4 text-xl">
             <strong>Classification: </strong>
-            {classification}
+            {classification} {/* Now displaying the prediction text */}
           </div>
         )}
       </div>

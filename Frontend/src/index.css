@@ -1,3 +1,11 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Ensuring the body and html cover the full height */
+html,
+body {
+  height: 100%;
+  margin: 0;
+  /* Remove default margin */
+}

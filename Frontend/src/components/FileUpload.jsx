@@ -1,10 +1,14 @@
 import { useState } from 'react';
 import axios from 'axios';
+import PropTypes from 'prop-types';
+import './FileUpload.css';
 
-const FileUpload = () => {
+const FileUpload = ({ goBack }) => {
   const [file, setFile] = useState(null);
   const [imageSrc, setImageSrc] = useState('');
   const [classification, setClassification] = useState('');
+  const [resultKey, setResultKey] = useState(0); // New state to trigger re-render
+
 
   const handleFileChange = (e) => {
     setFile(e.target.files[0]);
@@ -19,38 +23,68 @@ const FileUpload = () => {
     try {
       const res = await axios.post('http://localhost:5000/predict', formData);
       console.log(res.data);
-      // Assuming the response contains a key called 'prediction'
-      setClassification(res.data); // Access the specific prediction data
+      setClassification(res.data);
+      setResultKey((prevKey) => prevKey+1)
     } catch (err) {
       console.error('Error uploading file:', err);
     }
   };
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-gray-100">
-      <div className="max-w-md p-6 bg-white rounded-md shadow-md">
-        <h1 className="text-2xl font-bold mb-4">Upload and Classify Food Image</h1>
-        <input
-          type="file"
-          onChange={handleFileChange}
-          className="mb-4"
-        />
-        {imageSrc && <img src={imageSrc} alt="Uploaded" className="mb-4 w-full h-auto" />}
-        <button
-          onClick={handleUpload}
-          className="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600"
-        >
-          Classify
+    <div className="full-height-wrapper">
+      <div className="container">
+        <section className="model-info">
+          <h2 className="model-info-title">About the Classifier</h2>
+          <p className="model-info-text">
+            With our easy-to-use binary classification model, 
+            you can simply upload a picture of your food, and we’ll
+            tell you if it’s healthy or unhealthy! Using smart 
+            technology, our model analyzes your food image and 
+            gives you quick feedback, making it easier for you to 
+            make better eating choices. Whether you’re trying to eat 
+            healthier or just curious about what’s on your plate, 
+            our tool is here to help you understand your food better. 
+            Let’s make healthy eating a breeze!        
+          </p>
+        </section>
+
+        <div className="upload-card">
+          <h1 className="title">Upload and Classify Food Image</h1>
+
+          <label className="file-input">
+            <input
+              type="file"
+              onChange={handleFileChange}
+              className="file-upload"
+            />
+          </label>
+
+          {imageSrc && (
+            <img src={imageSrc} alt="Uploaded" className="uploaded-image"/>
+          )}
+        
+
+          <button onClick={handleUpload} className="classify-button">
+            Classify
+          </button>
+
+          {classification && (
+            <div key={resultKey} className="classification-result">
+              <strong>Classification: </strong>{classification}
+            </div>
+          )}
+        </div>
+
+        <button onClick={goBack} className="back-button">
+          Back Home
         </button>
-        {classification && (
-          <div className="mt-4 text-xl">
-            <strong>Classification: </strong>
-            {classification} {/* Now displaying the prediction text */}
-          </div>
-        )}
       </div>
     </div>
   );
+};
+
+FileUpload.propTypes = {
+  goBack: PropTypes.func.isRequired,
 };
 
 export default FileUpload;

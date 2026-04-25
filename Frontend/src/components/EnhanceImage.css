@@ -1,0 +1,26 @@
+/* File input container */
+.file-input {
+    margin-bottom: 1.5rem;
+    display: flex;
+    justify-content: center;
+}
+
+/* File input styling */
+.file-upload {
+    display: block;
+    padding: 0.75rem 2rem;
+    border-radius: 9999px;
+    background-color: #ccc; /* Bright yellow */
+    color: black;
+    font-weight: bold;
+    text-align: center;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease-in-out;
+}
+
+/* Hover effect for file input */
+.file-upload:hover {
+    background-color: #999; /* Darker yellow on hover */
+    color: white;
+}
